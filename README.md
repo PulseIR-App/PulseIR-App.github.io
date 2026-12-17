@@ -16,7 +16,7 @@ EmaililulseIR — Universal Remote Control App
 
 ## Downloads
 - Official Website: [https://pulseir-app.github.io/](https://pulseir-app.github.io/)
-- App store links (such as PhonePe Indus Appstore and Uptodown) will be added here once reviews are complete.
+- App store links (such as PhonePe Indus Appstore and ) will be added here once reviews are complete.
 
 ## Policies
 - [Privacy Policy](https://pulseir-app.github.io/privacy.html)
