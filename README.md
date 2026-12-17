@@ -1,4 +1,4 @@
-# PulseIR — Universal Remote Control App
+EmaililulseIR — Universal Remote Control App
 
 **PulseIR** is an Android universal remote control app designed to manage everyday home appliances from one place.
 
@@ -23,4 +23,4 @@
 - [Terms & Refund Policy](https://pulseir-app.github.io/terms.html)
 
 ## Support & Contact
-For support, bug reports, feedback, or data deletion requests, email: **[Apnar Support Email]**
+For support, bug reports, feedback, or data deletion requests, email:[gyt26706@gmail.com]**
