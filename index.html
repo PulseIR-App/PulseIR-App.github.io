@@ -60,7 +60,9 @@
     .nav-links { display: flex; align-items: center; gap: 16px; font-size: 0.9rem; color: var(--muted); }
     .nav-links a:hover { color: var(--text); }
     @media (max-width: 480px) {
-      .nav-links { gap: 11px; font-size: 0.82rem; }
+      .container { padding: 0 14px; }
+      .brand { font-size: 1rem; gap: 7px; }
+      .nav-links { gap: 9px; font-size: 0.78rem; }
     }
 
     .hero { padding: 60px 0 44px; text-align: center; }
@@ -143,6 +145,64 @@
       border-radius: 6px;
       margin-bottom: 10px;
     }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .plan-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .plan-card.featured {
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.12);
+    }
+    .tag.pro-tag {
+      color: var(--primary);
+      background: rgba(56, 189, 248, 0.14);
+    }
+    .price {
+      font-size: 2.1rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 6px 0 4px;
+    }
+    .price span {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .plan-list {
+      list-style: none;
+      margin: 16px 0 22px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .plan-list li {
+      margin-bottom: 9px;
+      padding-left: 20px;
+      position: relative;
+    }
+    .plan-list li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 700;
+      position: absolute;
+      left: 0;
+    }
+    .pricing-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin: 18px auto 0;
+      max-width: 700px;
+    }
+    .pricing-note a { color: var(--primary); text-decoration: underline; }
 
     .brand-box {
       background: var(--surface);
@@ -260,6 +320,7 @@
       <nav class="nav-links">
         <a href="#features">Features</a>
         <a href="#brands">Brands</a>
+        <a href="#pricing">Pricing</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
       </nav>
@@ -296,6 +357,45 @@
         <input id="brandSearch" class="search-input" type="text" placeholder="Type a brand (e.g. Samsung, Voltas, Tata Play, Atomberg, Sony)..." />
         <div id="brandChips" class="brand-chips"></div>
       </div>
+    </section>
+
+    <section id="pricing">
+      <h2 class="sec-title">Simple Plans</h2>
+      <p class="sec-sub">Start free forever. Upgrade inside the app only if you want an ad-free Pro experience.</p>
+      <div class="pricing-grid">
+        <div class="card plan-card">
+          <div>
+            <div class="tag">FREE</div>
+            <h3>PulseIR Free</h3>
+            <div class="price">₹0 <span>/ forever</span></div>
+            <p>Everyday universal remote control with no credit card required.</p>
+            <ul class="plan-list">
+              <li>IR Blaster control for TV, AC, DTH &amp; Fan</li>
+              <li>62+ supported brands &amp; Auto-Matcher</li>
+              <li>Wi-Fi HTTP &amp; Bluetooth BLE remote modes</li>
+              <li>Supported by ads (where enabled)</li>
+            </ul>
+          </div>
+          <button class="btn btn-secondary full-btn js-download" type="button">Download Free APK</button>
+        </div>
+
+        <div class="card plan-card featured">
+          <div>
+            <div class="tag pro-tag">OPTIONAL UPGRADE</div>
+            <h3>PulseIR Pro</h3>
+            <div class="price">₹99 <span>/ one-time</span></div>
+            <p>Optional in-app digital upgrade activated electronically after payment confirmation.</p>
+            <ul class="plan-list">
+              <li>Everything included in PulseIR Free</li>
+              <li>Ad-free remote control experience</li>
+              <li>Priority access to IR Lab &amp; custom presets</li>
+              <li>Extended cloud sync &amp; future Pro tools</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary full-btn js-download" type="button">Get App to Upgrade</button>
+        </div>
+      </div>
+      <p class="pricing-note">PulseIR Pro is an optional digital upgrade delivered inside the Android app once payment confirmation is received (no physical goods are shipped). Payments are processed via third-party payment gateways where enabled. Review our <a href="terms.html">Terms &amp; Refund Policy</a>.</p>
     </section>
   </main>
 
@@ -384,13 +484,18 @@
       }
     }
 
-    downloadTrigger.addEventListener("click", () => {
+    function handleDownloadClick() {
       if (window.currentUser) {
         window.startDirectApkDownload();
         return;
       }
       setMode("signup");
       modal.classList.add("open");
+    }
+
+    downloadTrigger.addEventListener("click", handleDownloadClick);
+    document.querySelectorAll(".js-download").forEach((btn) => {
+      btn.addEventListener("click", handleDownloadClick);
     });
 
     closeModal.addEventListener("click", () => modal.classList.remove("open"));
